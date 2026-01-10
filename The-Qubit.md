@@ -1,0 +1,1 @@
+The core of the simulator is the representation of each qubit. A qubit is represented generalically in the form `alpha|0> + beta|1>`
