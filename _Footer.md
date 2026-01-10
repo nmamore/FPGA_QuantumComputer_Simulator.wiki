@@ -1,1 +1,1 @@
-Any feedback is welcomed and encouraged. Feel free to reach out to me at nicholas_amore@uri.edu
+Any feedback is welcomed and encouraged! Feel free to reach out to me at nicholas_amore@uri.edu
