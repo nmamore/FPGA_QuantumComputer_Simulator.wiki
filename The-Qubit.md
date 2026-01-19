@@ -25,6 +25,6 @@ These numbers should have to be represented by floating point numbers. However, 
 |  :---:   |  :------:   |   :-----:    |
 | Sign Bit | Integer Bit | Decimal Bits |
 
-The start of every simulation will initialize the qubit to the $\ket0$ state, so $\alpha_{re}$ will be set to +1 (0x10000) while the remaining states are set to 0.
+The start of every simulation will initialize the qubit to the $\ket0$ state, so $\alpha_{re}$ will be set to +1 (0x4000) while the remaining states are set to 0.
 
 This general structure will be used for qubits throughout the simulation. Each time a gate is applied to a qubit, its output will be placed into a new quantum state vector. Each quantum state vector is a group of flip flops, and on each clock edge, these flip flops are updated.
