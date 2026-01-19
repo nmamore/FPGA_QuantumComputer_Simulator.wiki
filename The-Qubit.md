@@ -10,7 +10,7 @@ Where $\alpha$ and $\beta$ are complex numbers whose modulus equals 1.
 $|\alpha|^2 + |\beta|^2 = 1, \quad \alpha, \beta \in \mathbb{C}$
 </p>
 
-In the FPGA, the qubit's state can be represented by an array of 18-bit numbers with a depth of 4 to store both the real and imaginary parts of each amplitude.  
+In the FPGA, the qubit's state can be represented by an array of 16-bit numbers with a depth of 4 to store both the real and imaginary parts of each amplitude.  
 
 | State Vector |
 |:---  |
