@@ -14,14 +14,14 @@ In the FPGA, the qubit's state can be represented by an array of 18-bit numbers 
 
 | State Vector |
 |:---  |
-| $\alpha_{re}$ [17:0]   |
-| $\alpha_{im}$ [17:0]   |
-| $\beta_{re}$ [17:0]    |
-| $\beta_{im}$ [17:0]    |
+| $\alpha_{re}$ [15:0]   |
+| $\alpha_{im}$ [15:0]   |
+| $\beta_{re}$ [15:0]    |
+| $\beta_{im}$ [15:0]    |
 
 These numbers should have to be represented by floating point numbers. However, owing to the the normalization condition, the amplitudes are limited to -1 to +1. Fixed point notation will instead be used.  
 
-|  b[17]   |    b[16]    |   b[15:0]    |
+|  b[15]   |    b[14]    |   b[13:0]    |
 |  :---:   |  :------:   |   :-----:    |
 | Sign Bit | Integer Bit | Decimal Bits |
 
