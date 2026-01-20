@@ -1,3 +1,4 @@
+# 1 Qubit Representation
 The core of a quantum computer is the qubit and its evolution. The state of a qubit can be represented generally with the following form.  
 
 <p align="center">
@@ -9,6 +10,8 @@ Where $\alpha$ and $\beta$ are complex numbers whose modulus equals 1.
 <p align="center">
 $|\alpha|^2 + |\beta|^2 = 1, \quad \alpha, \beta \in \mathbb{C}$
 </p>
+
+## 1.1 Representing Amplitudes
 
 In the FPGA, the qubit's state can be represented by an array of 16-bit numbers with a depth of 4 to store both the real and imaginary parts of each amplitude.  
 
@@ -24,6 +27,44 @@ These numbers should have to be represented by floating point numbers. However, 
 |  b[15]   |    b[14]    |   b[13:0]    |
 |  :---:   |  :------:   |   :-----:    |
 | Sign Bit | Integer Bit | Decimal Bits |
+
+### 1.1.1 Conversion from Decimal to Fixed Point
+
+Each number is represented using Two's Complement. The 16th bit, the most siginficant bit (MSb), is the sign bit. The sign bit will hold a value of 0 for positive numbers and 1 for negative numbers. The 15th bit is the integer bit. Owing the normalization condition, only a single bit is needed as the largest (smallest) number we could have for an amplitude is +1 (-1). The remaining 14 bits are the decimal bits. Each bit placement is a negative power of 2, so the 14th bit is $2^{-1}$ and the 1st bit is $2^{-14}$.
+
+Converting a decimal number to this notation is best explained via example. Let's use a frequently seen number like $\frac{1}{\sqrt2}$ = 0.7071067812
+
+#### 1.1.1.1 Step 1
+
+If the number is greater than or equal to 1, set the integer bit to 1. In our case, the integer bit will be 1. The sign bit will be revisited in a later step. For now, it will be 0 regardless of sign.
+
+Binary = 00xx xxxx xxxx xxxx
+
+#### 1.1.1.2 Step 2
+
+Subtract 2^-1 from the decimal. If the resulting number is positive, set the bit to a 1. If the resulting number is negative, set the bit to a 0. In our case 0.7071067812 - (2^-1 = 0.5) does yield a positive number of 0.2071067812, so we set a 1.
+
+Binary = 001x xxxx xxxx xxxx
+
+#### 1.1.1.3 Step 3
+
+Since in the previous step we were able to subtract 2^-1, we now use 0.2071067812 as our decimal. The next bit of 2^-2 = 0.25 will yield a negative number if we subtract. So we set a 0 here.
+
+Binary = 0010 xxxx xxxx xxxx
+
+Now we move to the next bit and are still using 0.2071067812 as our decimal so we were unable to subtract in the previous step. This process iterates until a 0 is calculated at which point we set the bit that yielded a zero to 1 and zero any remaining bits. The process will also end once we run out of bits, at which point there will be some loss of accuracy.
+
+Final Binary = 0010 1101 0100 0001
+
+We can convert this back to decimal by adding the bit positions where we have a 1, (2^-14) + (2^-8) + (2^-6) + (2^-4) + (2^-3) + (2^-1) = 0.7070922852, approximately 0.000015 off from the actual. 
+
+#### 1.1.1.4 Step 4
+
+Had this been a negative number, we would have followed the previous steps as well. However, we would need to continue. To convert to a negative number, we need to flip all of the bits and add 1.
+
+Inverted Binary = 1101 0010 1011 1110
+Inverted Binary + 1 = 1101 0010 1011 1111
+## Qubit Initialization
 
 The start of every simulation will initialize the qubit to the $\ket0$ state, so $\alpha_{re}$ will be set to +1 (0x4000) while the remaining states are set to 0.
 
