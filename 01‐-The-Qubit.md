@@ -34,19 +34,19 @@ The most significant bit (MSb) is the sign bit. The sign bit will hold a value o
 
 Converting a decimal number to this notation is best explained via example. Let's use a frequently seen number like $\frac{1}{\sqrt2}$ = 0.7071067812
 
-<h3>Step 1</h3>
+#### 1.1.1.1 Step 1
 
 If the number is greater than or equal to 1, set the integer bit to 1. In our example, the integer bit will be 0. The sign bit will be revisited in a later step. For now, it will be 0 regardless of sign.
 
 Binary = 00xx xxxx xxxx xxxx
 
-<h3>Step 2</h3>
+#### 1.1.1.2 Step 2
 
 Subtract $2^{-1}$ from the decimal. If the resulting number is positive, set the bit position of $2^{-1}$ to a 1. If the resulting number is negative, set the bit position to a 0. In our case 0.7071067812 - ($2^{-1}$ = 0.5) does yield a positive number of 0.2071067812, so we set a 1.
 
 Binary = 001x xxxx xxxx xxxx
 
-<h3>Step 3</h3>
+#### 1.1.1.3 Step 3
 
 Since in the previous step we were able to subtract $2{^-1}$, we now use 0.2071067812 as our decimal. The next bit of $2{^-2}$ = 0.25 will yield a negative number if we subtract. So we set a 0 here.
 
@@ -58,7 +58,7 @@ Final Binary = 0010 1101 0100 0001
 
 We can convert this back to decimal by adding the bit positions where we have a 1: (2^-14) + (2^-8) + (2^-6) + (2^-4) + (2^-3) + (2^-1) = 0.7070922852, approximately 0.000015 off from the actual number. 
 
-<h3>Step 4</h3>
+#### 1.1.1.4 Step 4
 
 Had this been a negative number, we would have started the same way. To convert to a negative number, we need to flip all of the bits and add 1.
 
