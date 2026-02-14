@@ -72,3 +72,7 @@ Inverted Binary + 1 = 1101 0010 1011 1111
 The start of every simulation will initialize the qubit to the $\ket0$ state, so $\alpha_{re}$ will be set to +1 (0x4000) while the remaining states are set to 0.
 
 This general structure will be used for qubits throughout the simulation. Each time a gate is applied to a qubit, its output will be placed into a new quantum state vector. Each quantum state vector is a group of flip flops, and on each clock edge, these flip flops are updated.
+
+## 1.3 Multiple Qubits
+
+Simulation of single qubit is not terribly interesting. As a first pass, this project will simulate a 3 qubit system, but this logic can expand to any number of qubits. The structure called out in section 1.1 will still apply. For every qubit simulated, an additional 4 rows will be added.
