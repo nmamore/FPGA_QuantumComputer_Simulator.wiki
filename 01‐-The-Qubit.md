@@ -75,4 +75,23 @@ This general structure will be used for qubits throughout the simulation. Each t
 
 ## 1.3 Multiple Qubits
 
-Simulation of single qubit is not terribly interesting. As a first pass, this project will simulate a 3 qubit system, but this logic can expand to any number of qubits. The structure called out in section 1.1 will still apply. For every qubit simulated, an additional 4 rows will be added.
+Simulation of single qubit is not terribly interesting. As a first pass, this project will simulate a 3 qubit system, but this logic can expand to any number of qubits provided those Qubits do not entangle. Again, not terribly interesting. In order to emulate an interesting quantum circuit, we expand on 1.1 to the following:
+
+| State Vector |
+|:---  |
+| $\000_{re}$ [15:0] |
+| $\000_{im}$ [15:0] |
+| $\001_{re}$ [15:0] |
+| $\001_{im}$ [15:0] |
+| $\010_{re}$ [15:0] |
+| $\010_{im}$ [15:0] |
+| $\011_{re}$ [15:0] |
+| $\011_{im}$ [15:0] |
+| $\100_{re}$ [15:0] |
+| $\100_{im}$ [15:0] |
+| $\101_{re}$ [15:0] |
+| $\101_{im}$ [15:0] |
+| $\110_{re}$ [15:0] |
+| $\110_{im}$ [15:0] |
+| $\111_{re}$ [15:0] |
+| $\111_{im}$ [15:0] |
