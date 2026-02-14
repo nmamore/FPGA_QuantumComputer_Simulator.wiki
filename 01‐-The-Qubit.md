@@ -75,7 +75,7 @@ This general structure will be used for qubits throughout the simulation. Each t
 
 ## 1.3 Multiple Qubits
 
-Simulation of single qubit is not terribly interesting. As a first pass, this project will simulate a 3 qubit system, but this logic can expand to any number of qubits provided those Qubits do not entangle. Again, not terribly interesting. In order to emulate an interesting quantum circuit, we expand on 1.1 to the following:
+Simulation of single qubit is not terribly interesting. As a first pass, this project will simulate a 3 qubit system, but this logic can expand to any number of qubits provided those Qubits do not entangle. Again, not terribly interesting. In order to emulate an interesting quantum circuit, we expand on 1.1 to the following
 
 | State Vector |
 |:---  |
