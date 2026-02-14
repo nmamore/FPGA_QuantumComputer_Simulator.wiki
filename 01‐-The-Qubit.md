@@ -5,7 +5,7 @@ The core of a quantum computer is the qubit and its evolution. The state of a qu
 $\ket\psi = \alpha\ket0 + \beta\ket1$
 </p>  
 
-Where $\alpha$ and $\beta$ are complex numbers whose modulus equals 1.  
+Where $\alpha$ and $\beta$ are complex numbers whose squared modulus equals 1.  
 
 <p align="center">
 $|\alpha|^2 + |\beta|^2 = 1, \quad \alpha, \beta \in \mathbb{C}$
@@ -22,11 +22,13 @@ In the FPGA, the qubit's state can be represented by an array of 16-bit numbers 
 | $\beta_{re}$ [15:0]    |
 | $\beta_{im}$ [15:0]    |
 
-These numbers should have to be represented by floating point numbers. However, owing to the the normalization condition, the amplitudes are limited to -1 to +1. Fixed point notation will instead be used.  
+These numbers should have to be represented by floating point numbers. However, owing to the the normalization condition, the amplitudes are limited to -1 to +1. Fixed point notation will instead be used.
 
 |  b[15]   |    b[14]    |   b[13:0]    |
 |  :---:   |  :------:   |   :-----:    |
 | Sign Bit | Integer Bit | Decimal Bits |
+
+This notation yields a range of -2 to ~1.9999 with a resolution of 6.1e-5
 
 ### 1.1.1 Conversion from Decimal to Fixed Point
 
