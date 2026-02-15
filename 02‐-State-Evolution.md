@@ -20,9 +20,13 @@ $$
 
 Multiplication is implemented on the FPGA in lower-level building blocks and is recognized in code simply by "*". Generally, this operation is carried out through AND gates, add, and shift operations. A temporary register is dedicated to holding the 32-bit product produced by the operation. The result is arithmetically shifted 14-bits to the right to convert back to a 16-bit number. Multiplication is resource intensive and slow, so if possible, multiplication is avoided by leveraging certain properties of gates.
 
-## 2.2 Basic Gates
+## 2.2 Operation on Multiple Qubits
 
-### 2.2.1 The X Gate
+Some thought needs to be given on how to operate on a single qubit in the larger state vector. An 8x8 matrix can be used for every operation, but this is overkill and would require multiple iterations to cover every permutation (X gate on q2, X gate on q1, X gate on q0). We can bit mask gates that are not operating on every qubit. If 0, we apply an identity to that associated qubit, if 1 we apply the operation of interest.
+
+## 2.3 Basic Gates
+
+### 2.3.1 The X Gate
 
 The most basic example of a gate. It inverts the coefficients of the input state vector.
 
