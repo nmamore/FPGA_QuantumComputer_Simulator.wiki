@@ -67,6 +67,6 @@ For example, a frequently used number is $|\frac{1}{\sqrt2}|$ = 0.7071067812. Mu
 
 The start of every simulation will begin with a reset, initializing the qubit to the $\ket0$ state, so $\alpha_{re}$ will be set to +1 (0x4000) while the remaining states are set to 0.
 
-In the case of the QFT, the verilog is structured such that it has defined initialization states. These states will load into the first quantum vector after the reset condition is cleared. Two files 
+In the case of the QFT, the hardware is structured such that it has defined initialization states. These states will load into the first quantum vector after the reset condition is cleared. The hardware will read in values from two hex files which contain the input dataset the QFT will be applied on. One file will be dedicated to the real component and the other to the imaginary component. The entries in the files must in hexadecimal format, 16 bits wide, and $2^n$ deep.  
 
 This general structure will be used for qubits throughout the simulation. Each time a gate is applied to a qubit, its output will be placed into a new quantum state vector. Each quantum state vector is a group of flip flops, and on each clock edge, these flip flops are updated.
