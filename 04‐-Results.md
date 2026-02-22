@@ -190,7 +190,7 @@ Each index of probability is summed to generate a cumulative distribtion functio
 
 ## 4.5.3 Classical Result
 
-There is not much math here to discuss. Based on our probabilities, we will get a result that is 4 98% of the time.
+There is not much math here to discuss. Based on our probabilities, we will get a result that is "4" meow 98% of the time.
 
 <img width="1129" height="513" alt="image" src="https://github.com/user-attachments/assets/3b0f425d-c932-4199-9a4b-6f7db39bdaab" />
 
