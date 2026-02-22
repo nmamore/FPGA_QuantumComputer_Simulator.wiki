@@ -8,7 +8,7 @@ $P = \bar{\alpha} * \alpha = (\alpha_{re})^2 + (\alpha_{im})^2$
 
 ## 3.1 Generating Probabilities
 
-Implementation of the probabilities changes the structure of the last few states. Since the probabilities are purely real, there is no more need for an imaginary state vector after this step. The probability is stored within its own state vecotr which takes the same form as the real or imaginary state vector, but there is only the one.
+Implementation of the probabilities changes the structure of the last few states. Since the probabilities are purely real, there is no more need for an imaginary state vector after this step. The probability is stored within its own state vector which takes the same form as the real or imaginary state vector, but there is only the one.
 
 The math for this is straightforward. For each index, the probability is the real input at that index squared + the imaginary input at that index squared. As with other multiplications this result is temporarily stored in a 32-bit register and arithmetically shifted to the right 14 places. At this point, it is technically not required to arithmetically shift or even continue to use a sign bit as no negative component is possible. However, in the interest of keeping the same general structure, it will be treated as though the value could be negative.
 
@@ -16,11 +16,15 @@ As mentioned, the result of this computation is stored in a new state vector.
 
 ## 3.2 Cumulative Distribution Function
 
-These probabilities are used to generate a cumulative distribution function. Each index is set to the probability of that index plus the probability of the previous index. This sums across all probabilities with the final index being equal to 1. This creates windows that a random variable can fall into. States with high probabilities have a large window, while those with low probabilities have a small window. These windows are stored in a subsequent state vector.
+These probabilities are used to generate a cumulative distribution function. Each index is set to the probability of that index plus the probability of the previous index. This sums across all probabilities with the final index being equal to 1. The creation of these windows provides a range for a random number to fall into. States with high probabilities have a large window, while those with low probabilities have a small window.
+
+Similar to the individual probabilities, the cumulative distribution is stored in its own state vector.
 
 ## 3.3 Measurement
 
-A measurement is performed by taking a random number input and comparing it against the windows. If the random number falls within the window of a particular state, that state is determined to be the measured value and is what will be the result. The comparison is done via multiple if statements which are checked every clock cycle.
+A measurement is performed by taking a random number input and comparing it against the windows. If the random number falls within the window of a particular state, that state is determined to be the measured value and will be the result. The comparison is done via multiple if statements which are checked every clock cycle. At this point our state vector is no longer necessary, and the result is stored in a single register of $2^n$. This is the classical result.
+
+This block of code will not execute unless an external signal is set high. This signal tells the FPGA to perform the measurement. Since the FPGA operates quickly, this ensures a person or computer can actually see the result of a measurement.
 
 ## 3.3.1 Random Number Generation
 
