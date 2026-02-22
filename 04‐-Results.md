@@ -25,6 +25,8 @@ This input state is already normalized, and comes from "Quantum Computing: An Ap
 
 We can see this general structure in $\phi_0$ where the 000 state corresponds to its integer representation in the screenshot. sv_re is the real component of the state vector and sv_im is the imaginary component of the state vector.
 
+The data in this vector alternates positive and negative (ignore imaginary, real dominates) every other bit or 2/8 = 1/4. We return to a positive number 4 times within the dataset. So the result of our Fourier transform ideally would be 4.
+
 ## 4.1 Operations on Q2
 
 ### 4.1.1 Hadamard
@@ -206,3 +208,13 @@ A qiskit sim using the same algorithm and datasets yields ~1ms time for a single
 
 While this should be confirmed on physical hardware, there is strong evidence that FPGA offers a substantial speedup in simulating!
 
+## 4.7 Hardware
+
+We can see via the images below the circuitry running on FPGA. We see the state immediately after reset (0) and after a measurement is initiated (4) which is our expected value.
+
+![IMG_3234](https://github.com/user-attachments/assets/81e4dc24-db93-4c14-ac64-56b949d3b771)
+
+After Reset
+
+![IMG_3235](https://github.com/user-attachments/assets/e8278fd5-d6c6-4efb-8995-5124beb668a4)
+After Measurement
