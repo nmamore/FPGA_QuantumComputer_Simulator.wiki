@@ -173,7 +173,7 @@ Here we calculate the probability by squaring the real and imaginary parts of ea
 
 ## 4.5.2 Probability Windows
 
-Each index of probability is summed to generate a cumulative distribtion function for comparison against a random number.
+Each index of probability is summed to generate a cumulative distribution function for comparison against a random number.
 
 | $CDF(\ket{\psi_7})$ |
 |:---  |
@@ -188,25 +188,26 @@ Each index of probability is summed to generate a cumulative distribtion functio
 
 <img width="700" height="446" alt="image" src="https://github.com/user-attachments/assets/9250a894-15fc-45d9-bb13-b3f792e737ba" />
 
-## 4.5.3 Classical Result
+## 4.5.3 Histogram Ouptut
 
-There is not much math here to discuss. Based on our probabilities, we will get a result that is "4" 98% of the time.
+The FPGA integrates a UART interface to communicate back with the PC. The PC collects data and presents it in histogram form.
 
-<img width="1129" height="513" alt="image" src="https://github.com/user-attachments/assets/3b0f425d-c932-4199-9a4b-6f7db39bdaab" />
+<img width="800" height="500" alt="Figure_1" src="https://github.com/user-attachments/assets/10fc0414-2fd7-474e-82a4-62332a46b297" />
 
-We can see in the sim that the majority of our classical results are 4.
+
+We can see in the sim that the majority of our results are 4, which is expected for the input data!
 
 ## 4.6 Benchmark
 
-Of course part of the interest in FPGA is how much of a speed up can it offer. Looking at the simulation of the FPGA, it would take 10 clock cycles before data was available at the output. With a 50MHz clock (not atypical for FPGAs) this is 200ns.
+Of course part of the interest in FPGA is how much of a speed up can it offer. We can determine this through use of an oscilloscope triggering on the "start" command from the PC. A second probe monitors the "stable" pin which triggers when data has stabilized, indicating the combinational logic has completed.
 
-<img width="1031" height="504" alt="image" src="https://github.com/user-attachments/assets/715c3925-d7c0-40ba-8463-23967a1e2868" />
+[bmp_35_001.bmp](https://github.com/user-attachments/files/26879059/bmp_35_001.bmp)
 
-A qiskit sim using the same algorithm and datasets yields ~1ms time for a single shot.
+A qiskit sim using the same algorithm and datasets yields ~400us time for a single shot.
 
-<img width="1274" height="617" alt="image" src="https://github.com/user-attachments/assets/cc70696f-c950-4711-9f54-16b31f7df44f" />
+<img width="782" height="612" alt="image" src="https://github.com/user-attachments/assets/fd7f0a9a-15c8-427b-835e-7091e03fd322" />
 
-While this should be confirmed on physical hardware, there is strong evidence that FPGA offers a substantial speedup in simulating!
+Showing that the FPGA offers a substantial speedup in simulating!
 
 ## 4.7 Hardware
 
